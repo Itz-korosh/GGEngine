@@ -8,3 +8,7 @@
 #include "Math/Random.hpp"
 #include "time/Timer.hpp"
 #include "time/Time.hpp"
+
+inline const char* GGEngine_Version() {
+    return "0.0.30-pre-alpha";
+}
