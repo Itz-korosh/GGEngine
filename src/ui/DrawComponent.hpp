@@ -1,7 +1,12 @@
+
 #pragma once
 
 #include "Math/Vector.hpp"
 #include "ui/ColorNode.hpp"
+
+namespace assetloader {
+    class BufferedImage;
+}
 
 namespace UI {
 
@@ -27,6 +32,20 @@ public:
     // a, b, c = the triangle's three corners
     void DrawTriangle(const Vector::Vec3D& a, const Vector::Vec3D& b, const Vector::Vec3D& c, const RGB& color);
     void DrawTriangle(const Vector::Vec3D& a, const Vector::Vec3D& b, const Vector::Vec3D& c, const RGBA& color);
+
+    // Draw a BufferedImage at its original dimensions.
+    void DrawImage(
+        const Vector::Vec2D& position,
+        const assetloader::BufferedImage& image
+    );
+
+    // Draw a BufferedImage with custom dimensions.
+    void DrawImage(
+        const Vector::Vec2D& position,
+        const assetloader::BufferedImage& image,
+        float width,
+        float height
+    );
 
 private:
     void SetupProjection() const;
