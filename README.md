@@ -1,6 +1,6 @@
 # GGEngine
 
-A simple, open-source game engine for C++, made for people who are new to C++ and want to make games.
+A simple, but powerfull C++ open-source game engine for people who are new to C++ and want to make games.
 
 > **Status: pre-alpha.** GGEngine works, but it is young. The API will change, features are missing, and it has only been tested on Windows. See [Known limitations](#known-limitations).
 
