@@ -1,6 +1,6 @@
 # Getting started
 
-This guide takes you from nothing to a game running on your screen. No engine source code is needed: you use the **GGEngine SDK**, a folder with headers and a static library, the same way you would use SDL.
+This guide targets **GGEngine 0.0.33** and takes you from a fresh project to a running 2D game. You do not need the engine source code to make a game: use the **GGEngine SDK**, which contains the public headers, static library and runtime dependency.
 
 - [1. Requirements](#1-requirements)
 - [2. Get the SDK](#2-get-the-sdk)
@@ -14,7 +14,7 @@ This guide takes you from nothing to a game running on your screen. No engine so
 
 ## 1. Requirements
 
-- **Windows.** GGEngine was developed on Windows 7. Other systems are not supported yet.
+- **Windows.** Version 0.0.33 has been tested on Windows. Other operating systems are not supported by this release.
 - **MinGW-w64 `g++`** with C++17 support, and **GNU make** (`mingw32-make` on a normal MinGW install).
 - A **graphics driver with OpenGL 2.1**. Any normal GPU driver has it. Virtual machines without 3D acceleration, or computers using only Microsoft's basic display driver, do not.
 
@@ -29,7 +29,7 @@ GGEngine-SDK/
 └── bin/                 SDL3.dll
 ```
 
-Download it from the project's Releases page, or [build it yourself](#building-the-sdk-from-source).
+Download the **0.0.33 SDK** from the project's Releases page, or [build it yourself](#building-the-sdk-from-source). Make sure the SDK version matches the documentation and library you are using.
 
 ## 3. Create your game project
 
@@ -303,13 +303,18 @@ win.run([&](float dt) {
 
 (Add `#include <string>` for `std::to_string`.)
 
+### The 0.0.33 demo
+
+The release also contains a Cookie Clicker example. Keep `cookie.png` next to the demo executable if you want the cookie image to load. The demo saves its progress in `cookieclicker.txt`. Audio is not included in version 0.0.33.
+
 ## 7. Sharing your game
 
-Give people the contents of your game's `bin/` folder:
+For a game that uses only the core GGEngine runtime, give people the contents of your game's `bin/` folder. Include every asset your game loads at runtime as well:
 
 ```
 MyGame.exe
 SDL3.dll
+# your game assets, for example cookie.png
 ```
 
 Because the engine and the C++ runtime are linked into the `.exe`, the other computer does not need MinGW. It does need a graphics driver with OpenGL 2.1. If it complains about `libwinpthread-1.dll`, copy that file from your MinGW `bin` folder next to the `.exe`.

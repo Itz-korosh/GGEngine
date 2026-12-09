@@ -1,8 +1,8 @@
 # GGEngine
 
-A simple, but powerfull C++ open-source game engine for people who are new to C++ and want to make games.
+A lightweight, open-source C++ game engine designed to make getting started with game development straightforward.
 
-> **Status: pre-alpha.** GGEngine works, but it is young. The API will change, features are missing, and it has only been tested on Windows. See [Known limitations](#known-limitations).
+> **Version: 0.0.33 — pre-alpha.** This is an early release. The engine is usable for small 2D projects, but APIs may change and some planned systems are not implemented yet. This release has been tested on Windows.
 
 ## What a game looks like
 
@@ -40,14 +40,17 @@ That is a complete game: a window with an orange square you can move with the ar
 - **Time:** delta time, FPS, elapsed time, time scale, and `Timer` objects
 - **Math:** `Vec2D` and `Vec3D` with operators (`a + b`, `v * 2.0f`, `length()`, `normalized()`, `dot()`, ...) and a `Random` class
 - **Collision:** box-vs-box overlap checks in 2D and 3D
-- **Few dependencies:** only SDL3 (windowing and input) and GLAD (OpenGL loader), and OpenGL 2.1 from your graphics driver
+- **Asset loading:** image loading through the AssetLoader module, with decoded image data available as `BufferedImage`
+- **File I/O:** basic file access through the engine's FIO module
+- **Few dependencies:** SDL3 (windowing and input) and GLAD (OpenGL loader), with OpenGL 2.1 from your graphics driver
 
 ## Known limitations
 
 GGEngine is pre-alpha. Before you build something big on it, know that:
 
 - **Windows only for now**, built with MinGW (`g++`). It was developed on Windows 7. Linux and macOS are not supported yet.
-- **No text, images/sprites or audio yet.**
+- **No built-in audio system yet.** Audio is not part of version 0.0.33.
+- **No built-in text-rendering system yet.**
 - **2D drawing only.** `Vec3D` and `Object3D` exist, but there is no 3D rendering yet.
 - **Drawing uses simple OpenGL 2.1 immediate mode.** It is fine for hundreds of shapes, not for tens of thousands.
 - **The API will change.** For example, the `DrawComponent` functions (`DrawRect`, ...) will be renamed to match the rest of the engine (`drawRect`, ...), and a simpler `App` wrapper is planned.
@@ -76,13 +79,22 @@ GGEngine is pre-alpha. Before you build something big on it, know that:
 
 ```
 GGEngine/
-├── src/            engine source code (ui/, Math/, input/, time/, core/)
-├── include/        third-party headers (SDL3, GLAD)
-├── lib/            third-party import library (libSDL3.dll.a)
-├── dll/SDL3/       SDL3.dll
-├── IDE/            (reserved for the future editor)
-└── Makefile        builds the engine, the static library and the SDK
+├── src/            engine source code and modules
+├── include/        dependency headers (including SDL3 and GLAD)
+├── lib/            dependency libraries
+├── dll/SDL3/       SDL3 runtime DLL
+├── bin/            build output and release files
+├── IDE/            reserved for the future editor
+└── Makefile        builds the engine and its library/SDK
 ```
+
+## Included demo
+
+The 0.0.33 release includes a Cookie Clicker demo built with GGEngine. The demo uses `cookie.png` beside the executable when that image is supplied, and stores its progress in `cookieclicker.txt`.
+
+## Version 0.0.33
+
+This release represents the current working engine snapshot. Audio is **not implemented** in this version. Do not expect an audio API or audio playback support.
 
 ## Contributing
 

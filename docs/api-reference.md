@@ -1,12 +1,16 @@
 # API reference
 
-Everything in GGEngine is available through one include:
+The documented core API in GGEngine is included through:
 
 ```cpp
 #include <GGEngine/GGEngine.hpp>
 ```
 
-> **Pre-alpha:** names and signatures may change between versions. The `DrawComponent` functions are the most likely to be renamed (to camelCase, like the rest of the engine).
+> **Version 0.0.33 — pre-alpha.** Names and signatures may change between releases. The `DrawComponent` functions are the most likely to be renamed (to camelCase, like the rest of the engine). This reference describes the documented public API in this release; it does not imply that planned or unfinished modules are available.
+
+## Release scope
+
+This reference targets **GGEngine 0.0.33**. It covers the window, drawing, input, timing, math, object and collision APIs listed below. Asset-loading and file-I/O modules may exist in the source tree, but their complete public interfaces are not specified in this reference. **Audio is not implemented in 0.0.33**, so there are no audio classes or functions to use.
 
 ## Overview
 
